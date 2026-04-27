@@ -1,0 +1,56 @@
+﻿@page "/Aviondetails"
+@page "/Aviondetails/{id}"
+
+@inject IAvionService AvionService
+@inject NavigationManager NavigationManager
+<h3>Avion</h3>
+
+<EditForm Model="@avion" OnValidSubmit="SaveAvion">
+    <table class="table">
+        <tr>
+            <td>Matricula:</td>
+            <td><input type="text" @bind="avion.Matricula" /></td>
+        </tr>
+        <tr>
+            <td>Capacidad:</td>
+            <td><input type="number" @bind="avion.Capacidad" /></td>
+        </tr>
+        <tr>
+            <td>Tipo de Avion:</td>
+            <td><input type="text" @bind="avion.TipoAvion" /></td>
+        </tr>
+        <tr>
+            <td colspan="2" style="text-align:center">
+                <input type="submit" class="btn-success" value="Save"/>
+                <input type="button" class="btn-secondary" value="Cancel"/>
+            </td>
+        </tr>
+    </table>
+</EditForm>
+
+@code {
+    [Parameter]
+    public string id { get; set; }
+
+    AvionModel avion = new AvionModel();
+
+    protected override async Task OnInitializedAsync()
+    {
+        if (!string.IsNullOrEmpty(id))
+        {
+            avion = await AvionService.GetAvionDetails(id);
+        }
+    }//este metodo realiza la verificacion de que si no esta vacio, edita..
+
+    protected async Task SaveAvion()
+    {
+        await AvionService.SaveAvion(avion);
+
+        NavigationManager.NavigateTo("/");
+    }
+
+    protected void Cancel()
+    {
+        NavigationManager.NavigateTo("/");
+    }
+}

@@ -1,0 +1,60 @@
+﻿@page "/OpinionDelete/{id}"
+
+@inject IOpinionService OpinionService
+@inject NavigationManager NavigationManager
+<h3>Eliminar Opinion</h3>
+<p style="color:red;text-align:center">¿En verdad desea eliminarlo?</p>
+
+<EditForm Model="@opinion" OnValidSubmit="DeleteOpinion">
+    <table class="table">
+        <tr>
+            <td>Numero Vuelo</td>
+            <td><input type="text" @bind="opinion.NumeroVuelo" />></td>
+        </tr>
+        <tr>
+            <td>Fecha</td>
+            <td><input type="datetime" @bind="opinion.Fecha" />></td>
+        </tr>
+        <tr>
+            <td>Puntaje</td>
+            <td><input type="text" @bind="opinion.Puntaje" />></td>
+        </tr>
+        <tr>
+            <td>Comentario</td>
+            <td><input type="text" @bind="opinion.Comentario" />></td>
+        </tr>
+        <tr>
+            <td colspan="2" style="text-align:center">
+                <input type="submit" class="btn-success" value="Delete" />
+                <input type="button" class="btn-secondary" value="Cancel" />
+            </td>
+        </tr>
+    </table>
+</EditForm>
+
+@code {
+    [Parameter]
+    public string id { get; set; }
+
+    OpinionModel opinion = new OpinionModel();
+
+    protected override async Task OnInitializedAsync()
+    {
+        if (!string.IsNullOrEmpty(id))
+        {
+            opinion = await OpinionService.GetOpinionDetails(id);
+        }
+    }
+
+    protected async Task DeleteOpinion()
+    {
+        await OpinionService.DeleteOpinion(id);
+
+        NavigationManager.NavigateTo("/opinion");
+    }
+
+    protected void Cancel()
+    {
+        NavigationManager.NavigateTo("/opinion");
+    }
+}

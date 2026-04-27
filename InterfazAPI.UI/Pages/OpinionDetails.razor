@@ -1,0 +1,60 @@
+﻿@page "/Opiniondetails"
+@page "/Opiniondetails/{id}"
+
+@inject IOpinionService OpinionService
+@inject NavigationManager NavigationManager
+<h3>Opinion</h3>
+
+<EditForm Model="@opinion" OnValidSubmit="SaveOpinion">
+    <table class="table">
+        <tr>
+            <td>Numero Vuelo</td>
+            <td><input type="text" @bind="opinion.NumeroVuelo" />></td>
+        </tr>
+        <tr>
+            <td>Fecha</td>
+            <td><input type="datetime" @bind="opinion.Fecha" />></td>
+        </tr>
+        <tr>
+            <td>Puntaje</td>
+            <td><input type="number" @bind="opinion.Puntaje" />></td>
+        </tr>
+        <tr>
+            <td>Comentario</td>
+            <td><input type="text" @bind="opinion.Comentario" />></td>
+        </tr>
+        <tr>
+            <td colspan="2" style="text-align:center">
+                <input type="submit" class="btn-success" value="Save" />
+                <input type="button" class="btn-secondary" value="Cancel" />
+            </td>
+        </tr>
+    </table>
+</EditForm>
+
+@code {
+    [Parameter]
+    public string id { get; set; }
+
+    OpinionModel opinion = new OpinionModel();
+
+    protected override async Task OnInitializedAsync()
+    {
+        if (!string.IsNullOrEmpty(id))
+        {
+            opinion = await OpinionService.GetOpinionDetails(id);
+        }
+    }
+
+    protected async Task SaveOpinion()
+    {
+        await OpinionService.SaveOpinion(opinion);
+
+        NavigationManager.NavigateTo("/opinion");
+    }
+
+    protected void Cancel()
+    {
+        NavigationManager.NavigateTo("/opinion");
+    }
+}

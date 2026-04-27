@@ -1,0 +1,52 @@
+﻿@page "/" 
+@inject IAvionService AvionService
+<h3>Aviones</h3>
+
+<table>
+    <tbody>
+        <tr>
+            <td colspan="2"><a href="/Aviondetails">Añadir Nuevo</a></td>
+        </tr>
+    </tbody>
+</table>
+
+@if(avion == null)
+{
+    <p><em>Vacio.......</em></p>
+}
+else
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Matricula</th>
+                <th>Capacidad</th>
+                <th>Tipo de Avion</th>
+                <th></th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach(var av in avion)
+            {
+                <tr>
+                    <td>@av.Matricula</td>
+                    <td>@av.Capacidad</td>
+                    <td>@av.TipoAvion</td>
+                    <td><a href="/Aviondetails/@av.id">Editar</a></td>
+                    <td><a href="/AvionDelete/@av.id">Eliminar</a></td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+@code {
+    IEnumerable<AvionModel> avion;
+
+    protected override async Task OnInitializedAsync()
+    {
+        avion = await AvionService.GetAllAviones();
+    }
+
+}

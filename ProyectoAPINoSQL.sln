@@ -1,0 +1,37 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 16
+VisualStudioVersion = 16.0.32802.440
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ProyectoAPINoSQL", "ProyectoAPINoSQL\ProyectoAPINoSQL.csproj", "{928560E8-B7BE-4462-A826-3BF10ABF05D7}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "InterfazAPI.UI", "InterfazAPI.UI\InterfazAPI.UI.csproj", "{AE6944D0-A978-4E01-9FC4-0A5997167E81}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ProyectoAPINoSQL.Model", "ProyectoAPINoSQL.Model\ProyectoAPINoSQL.Model.csproj", "{397BF332-AE9F-4E77-B5BD-6513266D400B}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{928560E8-B7BE-4462-A826-3BF10ABF05D7}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{928560E8-B7BE-4462-A826-3BF10ABF05D7}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{928560E8-B7BE-4462-A826-3BF10ABF05D7}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{928560E8-B7BE-4462-A826-3BF10ABF05D7}.Release|Any CPU.Build.0 = Release|Any CPU
+		{AE6944D0-A978-4E01-9FC4-0A5997167E81}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{AE6944D0-A978-4E01-9FC4-0A5997167E81}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{AE6944D0-A978-4E01-9FC4-0A5997167E81}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{AE6944D0-A978-4E01-9FC4-0A5997167E81}.Release|Any CPU.Build.0 = Release|Any CPU
+		{397BF332-AE9F-4E77-B5BD-6513266D400B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{397BF332-AE9F-4E77-B5BD-6513266D400B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{397BF332-AE9F-4E77-B5BD-6513266D400B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{397BF332-AE9F-4E77-B5BD-6513266D400B}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {8D5DC566-D790-4DEA-924F-B2A027B3A935}
+	EndGlobalSection
+EndGlobal

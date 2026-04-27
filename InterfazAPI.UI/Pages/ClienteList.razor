@@ -1,0 +1,54 @@
+﻿@page "/client"
+@inject IClienteService ClienteService
+<h3>Lista de Clientes</h3>
+
+<table>
+    <tbody>
+        <tr>
+            <td colspan="2"><a href="/Clientedetails">Añadir Nuevo</a></td>
+        </tr>
+    </tbody>
+</table>
+
+@if (cliente == null)
+{
+    <p><em>Vacio.......</em></p>
+}
+else
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Nombre</th>
+                <th>Edad</th>
+                <th>Estado Civil</th>
+                <th>Genero</th>
+                <th></th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var cl in cliente)
+            {
+                <tr>
+                    <td>@cl.Nombre</td>
+                    <td>@cl.Edad</td>
+                    <td>@cl.EstadoCivil</td>
+                    <td>@cl.Genero</td>
+                    <td><a href="/Clientedetails/@cl.id">Editar</a></td>
+                    <td><a href="/ClienteDelete/@cl.id">Eliminar</a></td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+@code {
+
+    IEnumerable<ClienteModel> cliente;
+    protected override async Task OnInitializedAsync()
+    {
+        cliente = await ClienteService.GetAllClientes();
+    }
+
+}

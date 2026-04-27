@@ -1,0 +1,51 @@
+﻿@page "/opinion"
+@inject IOpinionService OpinionService
+<h3>Opiniones</h3>
+
+<table>
+    <tbody>
+        <tr>
+            <td colspan="2"><a href="/Opiniondetails">Añadir Nuevo</a></td>
+        </tr>
+    </tbody>
+</table>
+
+@if (opinion == null)
+{
+    <p><em>Vacio.......</em></p>
+}
+else
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Numero Vuelo</th>
+                <th>Fecha</th>
+                <th>Puntaje</th>
+                <th>Comentario</th>
+                <th></th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var op in opinion)
+            {
+                <tr>
+                    <td>@op.NumeroVuelo</td>
+                    <td>@op.Fecha</td>
+                    <td>@op.Puntaje</td>
+                    <td>@op.Comentario</td>
+                    <td><a href="/Opiniondetails/@op.id">Editar</a></td>
+                    <td><a href="/OpinionDelete/@op.id">Eliminar</a></td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+@code {
+    IEnumerable<OpinionModel> opinion;
+    protected override async Task OnInitializedAsync()
+    {
+        opinion = await OpinionService.GetAllOpiniones();
+    }
+}
